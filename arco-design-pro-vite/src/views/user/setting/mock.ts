@@ -1,12 +1,12 @@
-import Mock from 'mockjs';
+import { registerMock } from '@/utils/setup-mock';
 import setupMock, { successResponseWrap } from '@/utils/setup-mock';
 
 setupMock({
   setup() {
-    Mock.mock(new RegExp('/api/user/save-info'), () => {
+    registerMock(new RegExp('/api/user/save-info'), () => {
       return successResponseWrap('ok');
     });
-    Mock.mock(new RegExp('/api/user/certification'), () => {
+    registerMock(new RegExp('/api/user/certification'), () => {
       return successResponseWrap({
         enterpriseInfo: {
           accountType: '企业账号',
@@ -35,7 +35,7 @@ setupMock({
         ],
       });
     });
-    Mock.mock(new RegExp('/api/user/upload'), () => {
+    registerMock(new RegExp('/api/user/upload'), () => {
       return successResponseWrap('ok');
     });
   },

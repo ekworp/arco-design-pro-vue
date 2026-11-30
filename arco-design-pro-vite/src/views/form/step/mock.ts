@@ -1,10 +1,10 @@
-import Mock from 'mockjs';
+import { registerMock } from '@/utils/setup-mock';
 import setupMock, { successResponseWrap } from '@/utils/setup-mock';
 
 setupMock({
   setup() {
     // submit
-    Mock.mock(new RegExp('/api/channel-form/submit'), () => {
+    registerMock(new RegExp('/api/channel-form/submit'), () => {
       return successResponseWrap('ok');
     });
   },

@@ -1,5 +1,7 @@
-import Mock from 'mockjs';
-import setupMock, { successResponseWrap } from '@/utils/setup-mock';
+import setupMock, {
+  registerMock,
+  successResponseWrap,
+} from '@/utils/setup-mock';
 
 const haveReadIds: number[] = [];
 const getMessageList = () => {
@@ -72,14 +74,17 @@ const getMessageList = () => {
 
 setupMock({
   setup: () => {
-    Mock.mock(new RegExp('/api/message/list'), () => {
+    registerMock(new RegExp('/api/message/list'), () => {
       return successResponseWrap(getMessageList());
     });
 
-    Mock.mock(new RegExp('/api/message/read'), (params: { body: string }) => {
-      const { ids } = JSON.parse(params.body);
-      haveReadIds.push(...(ids || []));
-      return successResponseWrap(true);
-    });
+    registerMock(
+      new RegExp('/api/message/read'),
+      (params: { body: string }) => {
+        const { ids } = JSON.parse(params.body);
+        haveReadIds.push(...(ids || []));
+        return successResponseWrap(true);
+      },
+    );
   },
 });

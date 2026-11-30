@@ -1,4 +1,27 @@
+import axios from 'axios';
+import AxiosMockAdapter from 'axios-mock-adapter';
 import debug from './env';
+
+const mockAdapter = new AxiosMockAdapter(axios, {
+  delayResponse: 600,
+});
+
+export const registerMock = (
+  url: RegExp,
+  handler: (params: { url: string; type: string; body: string }) => unknown,
+) => {
+  mockAdapter.onAny(url).reply((config) => [
+    200,
+    handler({
+      url: config.url || '',
+      type: config.method?.toUpperCase() || 'GET',
+      body:
+        typeof config.data === 'string'
+          ? config.data
+          : JSON.stringify(config.data ?? ''),
+    }),
+  ]);
+};
 
 export default ({ mock, setup }: { mock?: boolean; setup: () => void }) => {
   if (mock !== false && debug) setup();

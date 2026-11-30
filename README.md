@@ -27,7 +27,7 @@ English | [简体中文](./README.zh-CN.md)
 - **Templates** - 16+ page templates, covering tables, lists, forms, dashboard, visualization and other scenes.
 - **Themes** - Based on the rich theme market of [DesignLab](https://arco.design/themes), make your projects ever-changing.
 - **Dark Theme** - Switch to dark theme with one click.
-- **Mock** - Built-in API simulation scheme, code as comments, more simulation of the online environment.
+- **Mock** - Built-in API simulation powered by `axios-mock-adapter`, with mock responses kept close to the API definitions.
 - **I18n** - Built-in internationalized multi-language solution.
 - **Config** - Flexible configuration of page color, layout, etc.
 

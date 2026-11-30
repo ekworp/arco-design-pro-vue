@@ -1,40 +1,46 @@
-import Mock from 'mockjs';
+import { registerMock } from '@/utils/setup-mock';
 import setupMock, { successResponseWrap } from '@/utils/setup-mock';
 import { PostData } from '@/types/global';
 
 setupMock({
   setup() {
-    Mock.mock(new RegExp('/api/data-chain-growth'), (params: PostData) => {
+    registerMock(new RegExp('/api/data-chain-growth'), (params: PostData) => {
       const { quota } = JSON.parse(params.body);
       const getLineData = () => {
         return {
-          xAxis: Array.from({ length: 12 }).fill(0).map((_item, index) => `${index + 1}日`),
+          xAxis: Array.from({ length: 12 })
+            .fill(0)
+            .map((_item, index) => `${index + 1}日`),
           data: {
             name: quota,
             value: Array.from({ length: 12 })
               .fill(0)
-              .map(() => Mock.Random.natural(1000, 3000)),
+              .map(() => 2000),
           },
         };
       };
       return successResponseWrap({
-        count: Mock.Random.natural(1000, 3000),
-        growth: Mock.Random.float(20, 100, 2, 2),
+        count: 2000,
+        growth: 60,
         chartData: getLineData(),
       });
     });
     // v2
-    Mock.mock(new RegExp('/api/data-overview'), () => {
+    registerMock(new RegExp('/api/data-overview'), () => {
       const generateLineData = (name: string) => {
         return {
           name,
-          count: Mock.Random.natural(20, 2000),
-          value: Array.from({ length: 8 }).fill(0).map(() => Mock.Random.natural(800, 4000)),
+          count: 1000,
+          value: Array.from({ length: 8 })
+            .fill(0)
+            .map(() => 2000),
         };
       };
-      const xAxis = Array.from({ length: 8 }).fill(0).map((_item, index) => {
-        return `12.1${index}`;
-      });
+      const xAxis = Array.from({ length: 8 })
+        .fill(0)
+        .map((_item, index) => {
+          return `12.1${index}`;
+        });
       return successResponseWrap({
         xAxis,
         data: [

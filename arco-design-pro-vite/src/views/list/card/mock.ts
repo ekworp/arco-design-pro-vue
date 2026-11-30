@@ -1,4 +1,4 @@
-import Mock from 'mockjs';
+import { registerMock } from '@/utils/setup-mock';
 import setupMock, { successResponseWrap } from '@/utils/setup-mock';
 import { ServiceRecord } from '@/api/list';
 
@@ -154,32 +154,32 @@ const rulesPresetList: ServiceRecord[] = [
 setupMock({
   setup() {
     // Quality Inspection
-    Mock.mock(new RegExp('/api/list/quality-inspection'), () => {
+    registerMock(new RegExp('/api/list/quality-inspection'), () => {
       return successResponseWrap(
         qualityInspectionList.map((_, index) => ({
           ...qualityInspectionList[index % qualityInspectionList.length],
-          id: Mock.Random.guid(),
-        }))
+          id: `quality-${index + 1}`,
+        })),
       );
     });
 
     // the service
-    Mock.mock(new RegExp('/api/list/the-service'), () => {
+    registerMock(new RegExp('/api/list/the-service'), () => {
       return successResponseWrap(
         theServiceList.map((_, index) => ({
           ...theServiceList[index % theServiceList.length],
-          id: Mock.Random.guid(),
-        }))
+          id: `service-${index + 1}`,
+        })),
       );
     });
 
     // rules preset
-    Mock.mock(new RegExp('/api/list/rules-preset'), () => {
+    registerMock(new RegExp('/api/list/rules-preset'), () => {
       return successResponseWrap(
         rulesPresetList.map((_, index) => ({
           ...rulesPresetList[index % rulesPresetList.length],
-          id: Mock.Random.guid(),
-        }))
+          id: `rules-${index + 1}`,
+        })),
       );
     });
   },

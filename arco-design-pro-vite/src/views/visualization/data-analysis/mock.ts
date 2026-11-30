@@ -1,21 +1,23 @@
-import Mock from 'mockjs';
+import { registerMock } from '@/utils/setup-mock';
 import setupMock, { successResponseWrap } from '@/utils/setup-mock';
 import { PostData } from '@/types/global';
 
 setupMock({
   setup() {
-    Mock.mock(
+    registerMock(
       new RegExp('/api/public-opinion-analysis'),
       (params: PostData) => {
         const { quota = 'visitors' } = JSON.parse(params.body);
         if (['visitors', 'comment'].includes(quota)) {
           const year = new Date().getFullYear();
           const getLineData = (name: number) => {
-            return Array.from({ length: 12 }).fill(0).map((_item, index) => ({
-              x: `${index + 1}月`,
-              y: Mock.Random.natural(0, 100),
-              name: String(name),
-            }));
+            return Array.from({ length: 12 })
+              .fill(0)
+              .map((_item, index) => ({
+                x: `${index + 1}月`,
+                y: 50,
+                name: String(name),
+              }));
           };
           return successResponseWrap({
             count: 5670,
@@ -26,11 +28,13 @@ setupMock({
         if (['published'].includes(quota)) {
           const year = new Date().getFullYear();
           const getLineData = (name: number) => {
-            return Array.from({ length: 12 }).fill(0).map((_item, index) => ({
-              x: `${index + 1}日`,
-              y: Mock.Random.natural(20, 100),
-              name: String(name),
-            }));
+            return Array.from({ length: 12 })
+              .fill(0)
+              .map((_item, index) => ({
+                x: `${index + 1}日`,
+                y: 60,
+                name: String(name),
+              }));
           };
           return successResponseWrap({
             count: 5670,
@@ -48,18 +52,22 @@ setupMock({
             { name: '视频类', value: 40, itemStyle: { color: '#00B2FF' } },
           ],
         });
-      }
+      },
     );
 
-    Mock.mock(new RegExp('/api/content-period-analysis'), () => {
+    registerMock(new RegExp('/api/content-period-analysis'), () => {
       const getLineData = (name: string) => {
         return {
           name,
-          value: Array.from({ length: 12 }).fill(0).map(() => Mock.Random.natural(30, 90)),
+          value: Array.from({ length: 12 })
+            .fill(0)
+            .map(() => 60),
         };
       };
       return successResponseWrap({
-        xAxis: Array.from({ length: 12 }).fill(0).map((_item, index) => `${index * 2}:00`),
+        xAxis: Array.from({ length: 12 })
+          .fill(0)
+          .map((_item, index) => `${index * 2}:00`),
         data: [
           getLineData('纯文本'),
           getLineData('图文类'),
@@ -68,17 +76,19 @@ setupMock({
       });
     });
 
-    Mock.mock(new RegExp('/api/content-publish'), () => {
+    registerMock(new RegExp('/api/content-publish'), () => {
       const generateLineData = (name: string) => {
         const result = {
           name,
           x: [] as string[],
           y: [] as number[],
         };
-        Array.from({ length: 12 }).fill(0).forEach((_item, index) => {
-          result.x.push(`${index * 2}:00`);
-          result.y.push(Mock.Random.natural(1000, 3000));
-        });
+        Array.from({ length: 12 })
+          .fill(0)
+          .forEach((_item, index) => {
+            result.x.push(`${index * 2}:00`);
+            result.y.push(2000);
+          });
         return result;
       };
       return successResponseWrap([
@@ -88,14 +98,16 @@ setupMock({
       ]);
     });
 
-    Mock.mock(new RegExp('/api/popular-author/list'), () => {
+    registerMock(new RegExp('/api/popular-author/list'), () => {
       const generateData = () => {
-        const list = Array.from({ length: 7 }).fill(0).map((_item, index) => ({
-          ranking: index + 1,
-          author: Mock.mock('@ctitle(5)'),
-          contentCount: Mock.mock(/[0-9]{4}/),
-          clickCount: Mock.mock(/[0-9]{4}/),
-        }));
+        const list = Array.from({ length: 7 })
+          .fill(0)
+          .map((_item, index) => ({
+            ranking: index + 1,
+            author: `作者${index + 1}`,
+            contentCount: 1000 + index * 100,
+            clickCount: 2000 + index * 100,
+          }));
         return {
           list,
         };

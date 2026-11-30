@@ -1,28 +1,26 @@
-import Mock from 'mockjs';
 import qs from 'query-string';
-import setupMock, { successResponseWrap } from '@/utils/setup-mock';
+import setupMock, {
+  registerMock,
+  successResponseWrap,
+} from '@/utils/setup-mock';
 import { GetParams } from '@/types/global';
 
-const { Random } = Mock;
-
-const data = Mock.mock({
-  'list|55': [
-    {
-      'id|8': /[A-Z][a-z][-][0-9]/,
-      'number|2-3': /[0-9]/,
-      'name|4-8': /[A-Z]/,
-      'contentType|1': ['img', 'horizontalVideo', 'verticalVideo'],
-      'count|2-3': /[0-9]/,
-      'status|1': ['online', 'offline'],
-      'filterType|1': ['artificial', 'rules'],
-      'createdTime': Random.datetime(),
-    },
-  ],
-});
+const data = {
+  list: Array.from({ length: 55 }, (_, index) => ({
+    id: `Ab-${String(index + 1).padStart(6, '0')}`,
+    number: String((index % 9) + 1).repeat(2),
+    name: `CONTENT${String(index + 1).padStart(2, '0')}`,
+    contentType: ['img', 'horizontalVideo', 'verticalVideo'][index % 3],
+    count: String((index % 8) + 1).repeat(2),
+    status: index % 2 ? 'offline' : 'online',
+    filterType: index % 2 ? 'rules' : 'artificial',
+    createdTime: '2024-01-01 12:00:00',
+  })),
+};
 
 setupMock({
   setup() {
-    Mock.mock(new RegExp('/api/list/policy'), (params: GetParams) => {
+    registerMock(new RegExp('/api/list/policy'), (params: GetParams) => {
       const { current = 1, pageSize = 10 } = qs.parseUrl(params.url).query;
       const p = current as number;
       const ps = pageSize as number;

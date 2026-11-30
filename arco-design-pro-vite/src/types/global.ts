@@ -12,7 +12,7 @@ export interface NodeOptions extends Options {
 }
 
 export interface GetParams {
-  body: null;
+  body: string;
   type: string;
   url: string;
 }

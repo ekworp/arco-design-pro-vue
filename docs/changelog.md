@@ -1,5 +1,14 @@
 # Arco Design Pro Vue v2.0
 
+## v2.7.7
+
+`2026-11-30`
+
+### 💎 Optimization
+
+- Replaced the unmaintained `mockjs` request interception with `axios-mock-adapter`.
+- Simplified the template's static mock data and removed the unused Mock.js type definitions.
+
 ## v2.7.6
 
 `2026-11-30`

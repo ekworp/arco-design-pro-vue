@@ -1,9 +1,9 @@
-import Mock from 'mockjs';
+import { registerMock } from '@/utils/setup-mock';
 import setupMock, { successResponseWrap } from '@/utils/setup-mock';
 
 setupMock({
   setup() {
-    Mock.mock(new RegExp('/api/profile/basic'), () => {
+    registerMock(new RegExp('/api/profile/basic'), () => {
       return successResponseWrap({
         status: 2,
         video: {
@@ -36,7 +36,7 @@ setupMock({
         },
       });
     });
-    Mock.mock(new RegExp('/api/operation/log'), () => {
+    registerMock(new RegExp('/api/operation/log'), () => {
       return successResponseWrap([
         {
           key: '1',
