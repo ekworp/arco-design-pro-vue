@@ -39,7 +39,7 @@
 
 <style scoped lang="less">
   .container {
-    padding: 0 20px 20px 20px;
+    padding: 0 20px 20px;
   }
 
   .layout {
@@ -65,6 +65,7 @@
   @media (max-width: @screen-lg) {
     .layout {
       flex-wrap: wrap;
+
       &-left-side {
         flex: 1;
         flex-basis: 100%;
@@ -74,8 +75,8 @@
       &-content {
         flex: none;
         flex-basis: 100%;
-        padding: 0;
         order: -1;
+        padding: 0;
         margin-bottom: 16px;
       }
 

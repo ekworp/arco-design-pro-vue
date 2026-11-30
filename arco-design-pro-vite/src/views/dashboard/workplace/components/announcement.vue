@@ -56,15 +56,16 @@
     width: 100%;
     height: 24px;
     margin-bottom: 4px;
+
     .item-content {
       flex: 1;
+      margin-left: 4px;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
-      margin-left: 4px;
-      color: var(--color-text-2);
-      text-decoration: none;
       font-size: 13px;
+      color: var(--color-text-2);
+      white-space: nowrap;
+      text-decoration: none;
       cursor: pointer;
     }
   }

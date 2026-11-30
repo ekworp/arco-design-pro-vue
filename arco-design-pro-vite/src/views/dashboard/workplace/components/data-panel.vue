@@ -106,26 +106,31 @@
 
 <style lang="less" scoped>
   .arco-grid.panel {
+    padding: 16px 20px 0;
     margin-bottom: 0;
-    padding: 16px 20px 0 20px;
   }
+
   .panel-col {
     padding-left: 43px;
     border-right: 1px solid rgb(var(--gray-2));
   }
+
   .col-avatar {
     margin-right: 12px;
     background-color: var(--color-fill-2);
   }
+
   .up-icon {
     color: rgb(var(--red-6));
   }
+
   .unit {
     margin-left: 8px;
-    color: rgb(var(--gray-8));
     font-size: 12px;
+    color: rgb(var(--gray-8));
   }
+
   :deep(.panel-border) {
-    margin: 4px 0 0 0;
+    margin: 4px 0 0;
   }
 </style>

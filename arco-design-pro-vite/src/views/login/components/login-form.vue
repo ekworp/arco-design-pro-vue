@@ -135,22 +135,22 @@
     }
 
     &-title {
-      color: var(--color-text-1);
-      font-weight: 500;
       font-size: 24px;
+      font-weight: 500;
       line-height: 32px;
+      color: var(--color-text-1);
     }
 
     &-sub-title {
-      color: var(--color-text-3);
       font-size: 16px;
       line-height: 24px;
+      color: var(--color-text-3);
     }
 
     &-error-msg {
       height: 32px;
-      color: rgb(var(--red-6));
       line-height: 32px;
+      color: rgb(var(--red-6));
     }
 
     &-password-actions {

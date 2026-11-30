@@ -45,7 +45,7 @@
 
 <style scoped lang="less">
   .container {
-    padding: 0 20px 20px 20px;
+    padding: 0 20px 20px;
     margin-bottom: 20px;
   }
 
@@ -55,11 +55,12 @@
   }
 
   .title-fix {
-    margin: 0 0 12px 0;
-    font-size: 14;
+    margin: 0 0 12px;
+    font-size: 14px;
   }
+
   :deep(.section-title) {
-    margin: 0 0 12px 0;
+    margin: 0 0 12px;
     font-size: 14px;
   }
 </style>

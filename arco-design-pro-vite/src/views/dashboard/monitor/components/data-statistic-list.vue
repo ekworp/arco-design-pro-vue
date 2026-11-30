@@ -111,6 +111,12 @@
   // Warning: Here is the global style
   .data-statistic {
     &-list {
+      &-tip {
+        display: block;
+        margin-top: 16px;
+        text-align: center;
+      }
+
       &-cover {
         &-wrapper {
           position: relative;
@@ -128,11 +134,6 @@
         }
       }
 
-      &-tip {
-        display: block;
-        margin-top: 16px;
-        text-align: center;
-      }
     }
   }
 </style>

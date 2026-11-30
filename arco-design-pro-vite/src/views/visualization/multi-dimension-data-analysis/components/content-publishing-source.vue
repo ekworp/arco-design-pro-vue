@@ -227,5 +227,3 @@
   });
   const { loading } = useLoading(false);
 </script>
-
-<style scoped lang="less"></style>

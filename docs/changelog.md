@@ -1,5 +1,15 @@
 # Arco Design Pro Vue v2.0
 
+## v2.7.6
+
+`2026-11-30`
+
+### 💎 Optimization
+
+- Replaced the unmaintained `stylelint-config-rational-order` with `stylelint-config-recess-order`.
+- Removed the obsolete `stylelint-config-prettier` package and modernized the Stylelint toolchain.
+- Added Less parsing support through `postcss-less` and fixed the template's Stylelint warnings.
+
 ## v2.7.5
 
 `2026-11-12`

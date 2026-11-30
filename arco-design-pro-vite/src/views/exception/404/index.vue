@@ -30,8 +30,9 @@
 
 <style scoped lang="less">
   .container {
-    padding: 0 20px 20px 20px;
     height: calc(100% - 40px);
+    padding: 0 20px 20px;
+
     :deep(.content) {
       position: relative;
       display: flex;

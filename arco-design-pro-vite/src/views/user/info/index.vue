@@ -43,7 +43,7 @@
 
 <style scoped lang="less">
   .container {
-    padding: 0 20px 20px 20px;
+    padding: 0 20px 20px;
   }
 
   .content {
@@ -55,7 +55,6 @@
       margin-right: 16px;
       overflow: hidden;
       // background-color: var(--color-bg-2);
-
       :deep(.arco-tabs-nav-tab) {
         margin-left: 16px;
       }
@@ -66,7 +65,7 @@
     }
 
     .tab-pane-wrapper {
-      padding: 0 16px 16px 16px;
+      padding: 0 16px 16px;
     }
   }
 </style>
@@ -75,10 +74,12 @@
   .mobile {
     .content {
       display: block;
+
       &-left {
         margin-right: 0;
         margin-bottom: 16px;
       }
+
       &-right {
         width: 100%;
       }

@@ -145,15 +145,17 @@
     padding: 14px 0 4px 4px;
     border-radius: 4px;
   }
+
   :deep(.arco-avatar-trigger-icon-button) {
     width: 32px;
     height: 32px;
     line-height: 32px;
     background-color: #e8f3ff;
+
     .arco-icon-camera {
       margin-top: 8px;
-      color: rgb(var(--arcoblue-6));
       font-size: 14px;
+      color: rgb(var(--arcoblue-6));
     }
   }
 </style>

@@ -51,8 +51,9 @@
 
 <style scoped lang="less">
   .container {
-    padding: 0 20px 20px 20px;
+    padding: 0 20px 20px;
   }
+
   .wrapper {
     padding: 24px 150px;
     background-color: var(--color-bg-2);
@@ -60,7 +61,7 @@
   }
 
   .result {
-    margin: 150px 0 36px 0;
+    margin: 150px 0 36px;
   }
 
   .operation-wrap {
@@ -70,8 +71,8 @@
 
   .details-wrapper {
     width: 100%;
-    margin-bottom: 150px;
     padding: 20px;
+    margin-bottom: 150px;
     background-color: rgb(var(--gray-1));
   }
 </style>

@@ -1,12 +1,17 @@
 module.exports = {
   extends: [
     'stylelint-config-standard',
-    'stylelint-config-rational-order',
-    'stylelint-config-prettier',
+    'stylelint-config-recess-order',
     'stylelint-config-recommended-vue',
   ],
   defaultSeverity: 'warning',
   plugins: ['stylelint-order'],
+  overrides: [
+    {
+      files: ['**/*.less'],
+      customSyntax: 'postcss-less',
+    },
+  ],
   rules: {
     'at-rule-no-unknown': [
       true,
@@ -26,5 +31,6 @@ module.exports = {
         ignorePseudoClasses: ['deep'],
       },
     ],
+    'media-query-no-invalid': null,
   },
 };

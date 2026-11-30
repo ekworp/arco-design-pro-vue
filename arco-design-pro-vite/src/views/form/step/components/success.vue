@@ -36,13 +36,15 @@
   .success-wrap {
     text-align: center;
   }
+
   :deep(.arco-result) {
     padding-top: 0;
   }
+
   .details-wrapper {
     width: 895px;
-    margin-top: 54px;
     padding: 20px;
+    margin-top: 54px;
     text-align: left;
     background-color: var(--color-fill-2);
   }

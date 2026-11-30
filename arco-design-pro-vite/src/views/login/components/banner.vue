@@ -63,17 +63,17 @@
     }
 
     &-title {
-      color: var(--color-fill-1);
-      font-weight: 500;
       font-size: 20px;
+      font-weight: 500;
       line-height: 28px;
+      color: var(--color-fill-1);
     }
 
     &-sub-title {
       margin-top: 8px;
-      color: var(--color-text-3);
       font-size: 14px;
       line-height: 22px;
+      color: var(--color-text-3);
     }
 
     &-image {
